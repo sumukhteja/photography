@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Complete Nature Gallery - Explorer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Cedarville Cursive font from Google Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Cedarville+Cursive&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    ::selection {
+      background: #d8a7ca;
+      color: white;
+    }
+    ::-moz-selection {
+      background: #d8a7ca;
+      color: white;
+    }
+    body {
+      background: #f0ede7;  /* creamy beige */
+      color: #2c1a00;
+      font-family: 'Cedarville Cursive', cursive;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+    header {
+      padding: 30px 0 20px 0;
+      text-align: center;
+      border-bottom: 1px solid #e5ddd0;
+      margin-bottom: 40px;
+    }
+    .back-link {
+      color: #5a4a35;
+      text-decoration: none;
+      font-size: 1.6rem;
+      transition: color 0.3s ease;
+      margin-top: 15px;
+      display: inline-block;
+    }
+    .back-link:hover {
+      color: #3d2f1e;
+    }
+    h1 {
+      font-size: 2.5rem;
+      font-family: 'Cedarville Cursive', cursive;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+    .gallery-subtitle {
+      font-size: 1.3rem;
+      color: #6b5b4a;
+      font-style: italic;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 80px 0;
+      gap: 60px;
+      width: 100%;
+      position: relative;
+    }
+    main:nth-of-type(odd) {
+      flex-direction: row;
+    }
+    main:nth-of-type(even) {
+      flex-direction: row-reverse;
+    }
+    .carousel {
+      position: relative;
+      width: 462px;
+      max-width: 38vw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .image-title {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 2.64rem;
+      color: #6b5b4a;
+      font-family: 'Cedarville Cursive', cursive;
+      font-style: italic;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      white-space: nowrap;
+      width: auto;
+      height: auto;
+    }
+    main:nth-of-type(odd) .image-title {
+      left: -120px;
+    }
+    main:nth-of-type(even) .image-title {
+      right: -120px;
+    }
+    .carousel img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid #242424;
+      box-shadow: 
+        0 3px 24px 0 rgba(173,138,92,0.09),
+        0 0 0 12px #f0ede7,  /* larger gap */
+        0 0 0 13px #242424;  /* second thin black border */
+      background: #000000;
+      display: block;
+      margin: 0 auto;
+    }
+    .description {
+      width: 400px;
+      max-width: 45vw;
+      font-size: 1.32rem;
+      line-height: 1.6;
+      color: #5a4a35;
+      font-family: 'Cedarville Cursive', cursive;
+      text-align: justify;
+      padding: 20px;
+      flex-shrink: 0;
+    }
+    footer {
+      text-align: center;
+      color: #a1a1a1;
+      font-size: 1.05rem;
+      font-family: 'Cedarville Cursive', cursive;
+      padding: 18px 0;
+      border-top: 1px solid #f6eadd;
+    }
+    @media (max-width: 700px) {
+      .carousel {
+        width: 85vw;
+        max-width: 85vw;
+      }
+      .carousel img {
+        max-height: 220px;
+      }
+      .description {
+        width: 85vw;
+        max-width: 85vw;
+        font-size: 1.2rem;
+        padding: 15px;
+      }
+      main {
+        flex-direction: column !important;
+        gap: 25px;
+        padding-left: 2% !important;
+        padding-right: 2% !important;
+      }
+    }
+    /* Fullscreen overlay styles */
+    .fullscreen-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 1000;
+      cursor: pointer;
+      justify-content: center;
+      align-items: center;
+    }
+    .fullscreen-overlay.active {
+      display: flex;
+    }
+    .fullscreen-image {
+      max-width: 90%;
+      max-height: 90%;
+      object-fit: contain;
+      border: 2px solid #242424;
+      box-shadow: 
+        0 10px 50px 0 rgba(173,138,92,0.3),
+        0 0 0 20px #f0ede7,
+        0 0 0 22px #242424;
+      background: #000000;
+    }
+    .carousel img {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Nature's Symphony</h1>
+    <p class="gallery-subtitle">Where all of nature's stories come together in perfect harmony</p>
+    <a href="index.html" class="back-link">Home</a>
+  </header>
+  <main>
+    <div class="carousel">
+      <img src="1.jpg" alt="Nature photo 1">
+      <div class="image-title">Morning Dew</div>
+    </div>
+    <div class="description">
+      In the gentle morning light, dewdrops dance upon emerald leaves like tiny diamonds scattered by nature's gracious hand. Each blade of grass reaches toward the heavens with unwavering hope.
+    </div>
+  </main>
+  
+  <main>
+    <div class="carousel">
+      <img src="2.jpg" alt="Nature photo 2">
+      <div class="image-title">Ancient Guardian</div>
+    </div>
+    <div class="description">
+      The ancient oak stands as a silent guardian, its weathered bark telling stories of countless seasons. With arms outstretched in eternal welcome, it shelters countless creatures and whispers secrets of resilience.
+    </div>
+  </main>
+  
+  <main>
+    <div class="carousel">
+      <img src="3.jpg" alt="Nature photo 3">
+      <div class="image-title">Wild Celebration</div>
+    </div>
+    <div class="description">
+      Wildflowers burst forth in spontaneous celebration, painting the meadow with pure joy. Their delicate petals flutter in the breeze like nature's own confetti, reminding us that beauty blooms most freely.
+    </div>
+  </main>
+  
+  <main>
+    <div class="carousel">
+      <img src="4.jpg" alt="Nature photo 4">
+      <div class="image-title">Crystal Song</div>
+    </div>
+    <div class="description">
+      The crystal stream sings its eternal song, flowing with purpose and grace over smooth river stones. Its gentle melody speaks of life's journey and the beauty of persistence.
+    </div>
+  </main>
+  
+  <main>
+    <div class="carousel">
+      <img src="5.jpg" alt="Nature photo 5">
+      <div class="image-title">Stone Cathedral</div>
+    </div>
+    <div class="description">
+      Majestic mountains pierce the clouds with quiet confidence, their peaks crowned with snow like nature's own cathedral spires. They stand as monuments to patience and strength.
+    </div>
+  </main>
+  
+  <main>
+    <div class="carousel">
+      <img src="6.jpg" alt="Nature photo 6">
+      <div class="image-title">Golden Farewell</div>
+    </div>
+    <div class="description">
+      The golden sunset paints the sky in warm embrace, bidding farewell to another day with gracious beauty. Each evening becomes a masterpiece of gratitude and peaceful reflection.
+    </div>
+  </main>
+  
+  <main>
+    <div class="carousel">
+      <img src="7.jpg" alt="Nature photo 7">
+      <div class="image-title">Starlit Dreams</div>
+    </div>
+    <div class="description">
+      Under the vast canopy of stars, we find our place in the cosmic dance of wonder. The night sky spreads its velvet blanket adorned with celestial jewels, inviting us to dream beyond the horizon.
+    </div>
+  </main>
+  
+  <div class="fullscreen-overlay" id="fullscreenOverlay">
+    <img class="fullscreen-image" id="fullscreenImage" src="" alt="">
+  </div>
+
+  <footer>
+    <p>© 2025 Explorer®</p>
+    <p>Find me on Discord: @optimisticlad</p>
+  </footer>
+
+  <script>
+    // Fullscreen image functionality
+    const images = document.querySelectorAll('.carousel img');
+    const overlay = document.getElementById('fullscreenOverlay');
+    const fullscreenImg = document.getElementById('fullscreenImage');
+
+    images.forEach(img => {
+      img.addEventListener('click', () => {
+        fullscreenImg.src = img.src;
+        fullscreenImg.alt = img.alt;
+        overlay.classList.add('active');
+      });
+    });
+
+    overlay.addEventListener('click', () => {
+      overlay.classList.remove('active');
+    });
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        overlay.classList.remove('active');
+      }
+    });
+  </script>
+</body>
+</html>

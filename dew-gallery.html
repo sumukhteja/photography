@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dew at 6:03 AM - Explorer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Cedarville Cursive font from Google Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Cedarville+Cursive&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    ::selection {
+      background: #d8a7ca;
+      color: white;
+    }
+    ::-moz-selection {
+      background: #d8a7ca;
+      color: white;
+    }
+    body {
+      background: #f0ede7;  /* creamy beige */
+      color: #2c1a00;
+      font-family: 'Cedarville Cursive', cursive;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+    header {
+      padding: 30px 0 20px 0;
+      text-align: center;
+      border-bottom: 1px solid #e5ddd0;
+      margin-bottom: 40px;
+    }
+    .back-link {
+      color: #5a4a35;
+      text-decoration: none;
+      font-size: 1.6rem;
+      transition: color 0.3s ease;
+      margin-top: 15px;
+      display: inline-block;
+    }
+    .back-link:hover {
+      color: #3d2f1e;
+    }
+    h1 {
+      font-size: 2.5rem;
+      font-family: 'Cedarville Cursive', cursive;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+    .gallery-subtitle {
+      font-size: 1.3rem;
+      color: #6b5b4a;
+      font-style: italic;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 80px 0;
+      gap: 60px;
+      width: 100%;
+      position: relative;
+    }
+    main:nth-of-type(odd) {
+      flex-direction: row;
+    }
+    main:nth-of-type(even) {
+      flex-direction: row-reverse;
+    }
+    .carousel {
+      position: relative;
+      width: 660px;
+      max-width: 54vw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .image-title {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 2.64rem;
+      color: #6b5b4a;
+      font-family: 'Cedarville Cursive', cursive;
+      font-style: italic;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      white-space: nowrap;
+      width: auto;
+      height: auto;
+    }
+    main:nth-of-type(odd) .image-title {
+      left: -120px;
+    }
+    main:nth-of-type(even) .image-title {
+      right: -120px;
+    }
+    .carousel img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid #242424;
+      box-shadow: 
+        0 3px 24px 0 rgba(173,138,92,0.09),
+        0 0 0 12px #f0ede7,  /* larger gap */
+        0 0 0 13px #242424;  /* second thin black border */
+      background: #000000;
+      display: block;
+      margin: 0 auto;
+    }
+    .description {
+      width: 400px;
+      max-width: 45vw;
+      font-size: 1.32rem;
+      line-height: 1.6;
+      color: #5a4a35;
+      font-family: 'Cedarville Cursive', cursive;
+      text-align: justify;
+      padding: 20px;
+      flex-shrink: 0;
+    }
+    footer {
+      text-align: center;
+      color: #a1a1a1;
+      font-size: 1.05rem;
+      font-family: 'Cedarville Cursive', cursive;
+      padding: 18px 0;
+      border-top: 1px solid #f6eadd;
+    }
+    @media (max-width: 700px) {
+      .carousel {
+        width: 85vw;
+        max-width: 85vw;
+      }
+      .carousel img {
+        max-height: 220px;
+      }
+      .description {
+        width: 85vw;
+        max-width: 85vw;
+        font-size: 1.2rem;
+        padding: 15px;
+      }
+      main {
+        flex-direction: column !important;
+        gap: 25px;
+        padding-left: 2% !important;
+        padding-right: 2% !important;
+      }
+    }
+    /* Fullscreen overlay styles */
+    .fullscreen-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 1000;
+      cursor: pointer;
+      justify-content: center;
+      align-items: center;
+    }
+    .fullscreen-overlay.active {
+      display: flex;
+    }
+    .fullscreen-image {
+      max-width: 90%;
+      max-height: 90%;
+      object-fit: contain;
+      border: 2px solid #242424;
+      box-shadow: 
+        0 10px 50px 0 rgba(173,138,92,0.3),
+        0 0 0 20px #f0ede7,
+        0 0 0 22px #242424;
+      background: #000000;
+    }
+    .carousel img {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Nalgonda Chronicles</h1>
+    <p class="gallery-subtitle">Where ancient heritage meets timeless beauty in the heart of Telangana</p>
+    <a href="index.html" class="back-link">Home</a>
+  </header>
+  
+  <main>
+    <div class="carousel">
+      <img src="15.jpg" alt="Nalgonda landscape">
+      <div class="image-title">Ancient Stones</div>
+    </div>
+    <div class="description">
+      In the heart of Nalgonda, weathered stones tell stories of dynasties past. Each carved pillar whispers secrets of the Kakatiya era, standing as eternal witnesses to the rise and fall of empires.
+    </div>
+  </main>
+  
+  <main>
+    <div class="carousel">
+      <img src="16.jpg" alt="Nalgonda heritage">
+      <div class="image-title">Sacred Waters</div>
+    </div>
+    <div class="description">
+      The holy tanks of Nalgonda have quenched spiritual thirsts for centuries. These serene waters reflect not just the sky above, but the devotion of countless pilgrims who found solace in their depths.
+    </div>
+  </main>
+  
+  <main>
+    <div class="carousel">
+      <img src="17.jpg" alt="Nalgonda architecture">
+      <div class="image-title">Temple Echoes</div>
+    </div>
+    <div class="description">
+      Ancient temple spires reach toward the heavens, their intricate carvings speaking a language of devotion. In these hallowed halls, prayers from generations past still echo in the morning breeze.
+    </div>
+  </main>
+  
+  <main>
+    <div class="carousel">
+      <img src="18.jpg" alt="Nalgonda countryside">
+      <div class="image-title">Paddy Dreams</div>
+    </div>
+    <div class="description">
+      Golden rice fields stretch beyond the horizon, painting Nalgonda in hues of prosperity. These fertile lands have nourished countless generations, their bounty a testament to nature's endless generosity.
+    </div>
+  </main>
+  
+  <main>
+    <div class="carousel">
+      <img src="19.jpg" alt="Nalgonda tradition">
+      <div class="image-title">Village Soul</div>
+    </div>
+    <div class="description">
+      In the narrow lanes of Nalgonda's villages, tradition lives and breathes. Every doorstep holds memories, every corner echoes with laughter of children playing ancient games.
+    </div>
+  </main>
+  
+  <main>
+    <div class="carousel">
+      <img src="20.jpg" alt="Nalgonda sunset">
+      <div class="image-title">Twilight Tales</div>
+    </div>
+    <div class="description">
+      As the sun sets over Nalgonda, the landscape transforms into a canvas of fire and gold. These evening skies have witnessed the dreams of farmers, the prayers of saints, and the songs of wandering minstrels.
+    </div>
+  </main>
+  
+  <main>
+    <div class="carousel">
+      <img src="21.jpg" alt="Nalgonda nature">
+      <div class="image-title">Monsoon Magic</div>
+    </div>
+    <div class="description">
+      When the monsoons arrive in Nalgonda, the earth awakens with renewed vigor. Every leaf glistens with life, every stream sings with joy, celebrating nature's eternal cycle of renewal.
+    </div>
+  </main>
+  
+  <main>
+    <div class="carousel">
+      <img src="22.jpg" alt="Nalgonda culture">
+      <div class="image-title">Festival Colors</div>
+    </div>
+    <div class="description">
+      During festivals, Nalgonda blooms with vibrant colors and joyous celebrations. The air fills with music, the streets dance with tradition, and hearts unite in timeless revelry.
+    </div>
+  </main>
+  
+  <main>
+    <div class="carousel">
+      <img src="23.jpg" alt="Nalgonda heritage">
+      <div class="image-title">Fort Memories</div>
+    </div>
+    <div class="description">
+      The ancient forts of Nalgonda stand as silent guardians of history. Their massive walls have sheltered kings and commoners alike, their ramparts bearing witness to tales of valor and romance.
+    </div>
+  </main>
+  
+  <main>
+    <div class="carousel">
+      <img src="24.jpg" alt="Nalgonda landscape">
+      <div class="image-title">River Song</div>
+    </div>
+    <div class="description">
+      The rivers of Nalgonda flow with stories older than memory. Their gentle currents have carried the hopes and dreams of countless souls, nurturing life along their sacred banks.
+    </div>
+  </main>
+  
+  <main>
+    <div class="carousel">
+      <img src="25.jpg" alt="Nalgonda beauty">
+      <div class="image-title">Dawn Prayers</div>
+    </div>
+    <div class="description">
+      In the early hours of dawn, Nalgonda awakens to the sound of temple bells and chirping birds. This is the hour when earth and sky meet in perfect harmony, blessing all who witness their union.
+    </div>
+  </main>
+  
+  <main>
+    <div class="carousel">
+      <img src="26.jpg" alt="Nalgonda spirit">
+      <div class="image-title">Eternal Spirit</div>
+    </div>
+    <div class="description">
+      The spirit of Nalgonda lies not in its monuments but in its people. Their warmth, resilience, and unwavering faith create a tapestry of human experience that defines this timeless land.
+    </div>
+  </main>
+  
+  <div class="fullscreen-overlay" id="fullscreenOverlay">
+    <img class="fullscreen-image" id="fullscreenImage" src="" alt="">
+  </div>
+
+  <footer>
+    <p>© 2025 Explorer®. Where nature's stories unfold.</p>
+  </footer>
+
+  <script>
+    // Fullscreen image functionality
+    const images = document.querySelectorAll('.carousel img');
+    const overlay = document.getElementById('fullscreenOverlay');
+    const fullscreenImg = document.getElementById('fullscreenImage');
+
+    images.forEach(img => {
+      img.addEventListener('click', () => {
+        fullscreenImg.src = img.src;
+        fullscreenImg.alt = img.alt;
+        overlay.classList.add('active');
+      });
+    });
+
+    overlay.addEventListener('click', () => {
+      overlay.classList.remove('active');
+    });
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        overlay.classList.remove('active');
+      }
+    });
+  </script>
+</body>
+</html>

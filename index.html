@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Explorer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Cedarville Cursive font from Google Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Cedarville+Cursive&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    ::selection {
+      background: #d8a7ca;
+      color: white;
+    }
+    ::-moz-selection {
+      background: #d8a7ca;
+      color: white;
+    }
+    body {
+      background: #f0ede7;  /* creamy beige */
+      color: #2c1a00;
+      font-family: 'Cedarville Cursive', cursive;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 40px 20px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .main-title {
+      font-size: 4rem;
+      font-family: 'Cedarville Cursive', cursive;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+    }
+    .subtitle {
+      font-size: 1.5rem;
+      color: #6b5b4a;
+      font-style: italic;
+      letter-spacing: 0.3px;
+    }
+    .gallery-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0px;
+      max-width: 900px;
+      margin: 0 auto;
+      flex: 1;
+    }
+    .gallery-item {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      border: 1px solid #d0c5b8;
+      padding: 20px;
+    }
+    .image-container {
+      position: relative;
+      width: 250px;
+      height: 180px;
+      flex-shrink: 0;
+    }
+    .image-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: 1px solid #242424;
+      box-shadow: 
+        0 3px 24px 0 rgba(173,138,92,0.15);
+      background: #000000;
+    }
+    .text-content {
+      flex: 1;
+      padding: 20px;
+    }
+    .poem-title {
+      font-size: 2.2rem;
+      font-family: 'Cedarville Cursive', cursive;
+      color: #3d2f1e;
+      margin-bottom: 15px;
+      line-height: 1.3;
+    }
+    .poem-subtitle {
+      font-size: 1.3rem;
+      color: #7a6b5a;
+      font-style: italic;
+      line-height: 1.4;
+    }
+    .enter-gallery {
+      text-align: center;
+      margin-top: 60px;
+      padding: 40px;
+    }
+    .enter-btn {
+      display: inline-block;
+      padding: 15px 40px;
+      background: transparent;
+      border: 2px solid #3d2f1e;
+      color: #3d2f1e;
+      font-family: 'Cedarville Cursive', cursive;
+      font-size: 1.4rem;
+      text-decoration: none;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      letter-spacing: 0.5px;
+    }
+    .enter-btn:hover {
+      background: #3d2f1e;
+      color: #f0ede7;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(61, 47, 30, 0.2);
+    }
+    footer {
+      text-align: center;
+      color: #a1a1a1;
+      font-size: 1rem;
+      font-family: 'Cedarville Cursive', cursive;
+      padding: 30px 0;
+      margin-top: 40px;
+      border-top: 1px solid #e5ddd0;
+    }
+    @media (max-width: 768px) {
+      .main-title {
+        font-size: 3rem;
+      }
+      .gallery-item {
+        flex-direction: column !important;
+        text-align: center;
+        gap: 25px;
+      }
+      .image-container {
+        width: 280px;
+        height: 200px;
+      }
+      .poem-title {
+        font-size: 1.8rem;
+      }
+      .poem-subtitle {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 class="main-title">Explorer<sup style="font-size: 2rem;">®</sup></h1>
+    <p class="subtitle">A collection of whispered moments in nature's embrace</p>
+  </header>
+
+  <div class="gallery-grid">
+    <a href="gallery.html" class="gallery-item">
+      <div class="image-container">
+        <img src="1.jpg" alt="Nature's Symphony">
+      </div>
+      <div class="text-content">
+        <h2 class="poem-title">Nature's Symphony</h2>
+      </div>
+    </a>
+
+    <a href="nalgonda.html" class="gallery-item">
+      <div class="image-container">
+        <img src="15.jpg" alt="Nalgonda Chronicles">
+      </div>
+      <div class="text-content">
+        <h2 class="poem-title">Nalgonda Chronicles</h2>
+      </div>
+    </a>
+
+    <a href="american_scapes.html" class="gallery-item">
+      <div class="image-container">
+        <img src="12.jpg" alt="American Landscapes">
+      </div>
+      <div class="text-content">
+        <h2 class="poem-title">American Landscapes</h2>
+      </div>
+    </a>
+  </div>
+
+  <footer>
+    <p>© 2025 Explorer®</p>
+    <p>Find me on Discord: @optimisticlad</p>
+  </footer>
+</body>
+</html>
